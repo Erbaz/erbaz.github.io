@@ -25,7 +25,7 @@ import TileHeader from "@/components/tile-header";
 
 // Delay (seconds) before the expertise panel reveals itself — matches the
 // TileHeader fade-in's worst-case completion time.
-const REVEAL_DELAY = 2.1;
+const REVEAL_DELAY = 1.2;
 
 type Logo = { Icon: ComponentType<{ className?: string }>; label: string };
 
