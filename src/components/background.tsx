@@ -4,19 +4,12 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 
 const TILE_SIZE = 40; // 40px tiles
-const HIGHLIGHT_RADIUS = 3; // Radius in tiles from cursor
-
-interface TileCoordinate {
-  row: number;
-  col: number;
-}
 
 export default function Background() {
   const [dimensions, setDimensions] = useState({ cols: 0, rows: 0 });
-  const [activeTile, setActiveTile] = useState<TileCoordinate | null>(null);
 
   useEffect(() => {
-    // 1. Safe window dimension measurement
+    // Safe window dimension measurement
     const updateDimensions = () => {
       setDimensions({
         cols: Math.ceil(window.innerWidth / TILE_SIZE),
@@ -25,24 +18,10 @@ export default function Background() {
     };
 
     updateDimensions();
-
-    // 2. Track which tile the cursor is over
-    const handleMouseMove = (e: MouseEvent) => {
-      const col = Math.floor(e.clientX / TILE_SIZE);
-      const row = Math.floor(e.clientY / TILE_SIZE);
-
-      setActiveTile((prev) => {
-        if (prev?.row === row && prev?.col === col) return prev;
-        return { row, col };
-      });
-    };
-
     window.addEventListener("resize", updateDimensions);
-    window.addEventListener("mousemove", handleMouseMove);
 
     return () => {
       window.removeEventListener("resize", updateDimensions);
-      window.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
 
@@ -73,17 +52,6 @@ export default function Background() {
             const duration = 1.0 + randomVal * 1.5; // Varied breathing duration
             const delay = randomVal * 2.0; // Scattered starting offsets
 
-            // 3. Binary hover radius check
-            const dist = activeTile
-              ? Math.hypot(row - activeTile.row, col - activeTile.col)
-              : Infinity;
-
-            const isHighlighted = dist <= HIGHLIGHT_RADIUS;
-
-            // Unified Amber palette: simply boost border opacity to 0.85 when inside radius
-            const borderOpacity = isHighlighted ? 1 : targetOpacity;
-            const shadowColor = `rgba(255, 191, 0, ${borderOpacity})`;
-
             return (
               <motion.div
                 key={`tile-${index}`}
@@ -96,10 +64,9 @@ export default function Background() {
                   repeat: Infinity,
                   repeatType: "reverse",
                 }}
-                className={`w-full h-full transition-colors duration-150 ${isHighlighted ? "bg-amber-400/[0.04]" : "bg-transparent"
-                  }`}
+                className="w-full h-full"
                 style={{
-                  boxShadow: `inset 0 0 0 1px ${shadowColor}`,
+                  boxShadow: `inset 0 0 0 1px rgba(255, 191, 0, ${targetOpacity})`,
                 }}
               />
             );

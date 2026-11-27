@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
-* {
-    cursor: none;
+/* The deck shows one section at a time; the page itself never scrolls. */
+html,
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Geist Pixel is a bitmap-style face: keep it crisp by disabling sub-pixel
+   smoothing and sticking to integer multiples of its design size. */
+.font-geist-pixel {
+  font-family: "Geist Pixel", monospace;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
 }

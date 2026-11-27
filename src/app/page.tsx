@@ -1,9 +1,9 @@
-import Hero from "@/components/hero";
+import SectionDeck from "@/components/section-deck";
 
 export default function Home() {
   return (
-      <main className="relative z-10">
-        <Hero />
-      </main>
-      );
+    <main className="relative z-10">
+      <SectionDeck />
+    </main>
+  );
 }

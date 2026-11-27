@@ -1,0 +1,104 @@
+"use client";
+
+import { motion } from "motion/react";
+import { FaGithub } from "react-icons/fa";
+import { ExternalLink } from "lucide-react";
+import TileHeader from "@/components/tile-header";
+
+const PROJECTS: {
+  title: string;
+  description: string;
+  language: string;
+  url: string;
+}[] = [
+  {
+    title: "LDIFY",
+    description:
+      "A GUI LangChain agent that can use Windows UI Automation tools — it can use your desktop and go on autopilot to complete a desired task.",
+    language: "Python",
+    url: "https://github.com/Erbaz/LDIFY",
+  },
+  {
+    title: "agentic-cloudbeaver",
+    description:
+      "Cloud Database Manager integrated with agentic capabilities — query and manage databases through an AI agent.",
+    language: "TypeScript",
+    url: "https://github.com/Erbaz/agentic-cloudbeaver",
+  },
+  {
+    title: "kg-query-agent",
+    description:
+      "A FastAPI REST server using a LlamaIndex ReAct agent for database querying with KAG and NLSQL.",
+    language: "Python",
+    url: "https://github.com/Erbaz/kg-query-agent",
+  },
+  {
+    title: "code_doc_vector_store",
+    description:
+      "Create and store vector embeddings of source code chunks using LlamaIndex and Milvus.",
+    language: "Python",
+    url: "https://github.com/Erbaz/code_doc_vector_store",
+  },
+  {
+    title: "alpha-vantage-risk-reward-calculator",
+    description:
+      "Uses the Alpha Vantage API to obtain market data and analyze risk/reward ratios with Pandas. Server built on FastAPI.",
+    language: "Python",
+    url: "https://github.com/Erbaz/alpha-vantage-risk-reward-calculator",
+  },
+  {
+    title: "orm-benchmarking-nodejs",
+    description:
+      "A simple project comparing different ORM libraries in Node.js by performance.",
+    language: "JavaScript",
+    url: "https://github.com/Erbaz/orm-benchmarking-nodejs",
+  },
+];
+
+interface BuiltProps {
+  visible?: boolean;
+}
+
+export default function Built({ visible = true }: BuiltProps) {
+  return (
+    <div className="flex w-full max-w-5xl flex-col items-center">
+      <TileHeader text={"What I\nHave Built"} visible={visible} />
+
+      <div className="mt-8 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {PROJECTS.map((project, i) => (
+          <motion.a
+            key={project.title}
+            href={project.url}
+            target="_blank"
+            rel="noreferrer"
+            initial={{ opacity: 0, y: 16 }}
+            animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
+            className="group flex h-full min-h-[170px] flex-col rounded-sm border border-amber-400/45 bg-amber-400/5 p-4 backdrop-blur-sm transition-colors hover:border-amber-400/80 hover:bg-amber-400/10"
+          >
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h3 className="font-geist-pixel text-sm tracking-wide text-amber-300">
+                {project.title}
+              </h3>
+              <ExternalLink className="h-4 w-4 shrink-0 text-amber-300/60 transition-colors group-hover:text-amber-200" />
+            </div>
+
+            <p className="flex-1 text-sm leading-relaxed text-amber-100/75">
+              {project.description}
+            </p>
+
+            <div className="mt-4 flex items-center justify-between border-t border-amber-400/30 pt-3">
+              <span className="rounded-sm border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-xs text-amber-200/80">
+                {project.language}
+              </span>
+              <span className="flex items-center gap-1.5 text-xs text-amber-300/60 transition-colors group-hover:text-amber-200">
+                <FaGithub className="h-3.5 w-3.5" />
+                View
+              </span>
+            </div>
+          </motion.a>
+        ))}
+      </div>
+    </div>
+  );
+}
