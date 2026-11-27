@@ -1,0 +1,108 @@
+"use client";
+
+import { motion } from "motion/react";
+import { mapTextToTileLines } from "@/lib/tile-text";
+
+// Adjustable animation & styling constants
+const MIN_OPACITY = 0.6; // Lowest opacity during tile oscillation (0 to 1)
+const MAX_OPACITY = 1.0; // Peak opacity during tile oscillation (0 to 1)
+const MIN_DURATION = 1.0; // Fastest oscillation cycle in seconds
+const DURATION_VARIANCE = 1.5; // Extra random duration added per tile in seconds
+const MAX_DELAY = 2.0; // Max staggered oscillation offset in seconds
+const FADE_IN_MIN_DURATION = 0.4; // Fastest initial tile fade-in in seconds
+const FADE_IN_DURATION_VARIANCE = 0.6; // Extra random fade-in duration per tile
+const FADE_IN_MAX_DELAY = 1.0; // Max staggered initial fade-in delay per tile
+const TILE_COLOR_RGB = "255, 191, 0"; // Amber RGB matching background.tsx
+
+interface TileHeaderProps {
+  text: string;
+  className?: string;
+  tileSizeClass?: string;
+}
+
+/** Renders any text (supports "\n" for multi-line) as an animated amber tile-art header. */
+export default function TileHeader({
+  text,
+  className = "",
+  tileSizeClass = "h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 md:h-4 md:w-4",
+}: TileHeaderProps) {
+  const lines = mapTextToTileLines(text);
+
+  return (
+    <div
+      className={`flex flex-col items-center gap-4 sm:gap-6 ${className}`}
+      aria-label={text.replace(/\n/g, " ")}
+    >
+      {lines.map((grid, lineIdx) => {
+        const cols = grid[0]?.length ?? 0;
+        const rowOffset = lineIdx * 6;
+
+        return (
+          <div
+            key={`line-${lineIdx}`}
+            className="grid gap-[2px] sm:gap-[3px]"
+            style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+          >
+            {grid.flatMap((rowCells, r) =>
+              rowCells.map((isLit, c) => {
+                const globalRow = r + rowOffset;
+
+                if (!isLit) {
+                  return (
+                    <div
+                      key={`${lineIdx}-${r}-${c}`}
+                      className={tileSizeClass}
+                    />
+                  );
+                }
+
+                const fadeHash =
+                  Math.sin(c * 78.233 + globalRow * 12.9898) * 43758.5453;
+                const fadeRandom = fadeHash - Math.floor(fadeHash);
+                const fadeDuration =
+                  FADE_IN_MIN_DURATION + fadeRandom * FADE_IN_DURATION_VARIANCE;
+                const fadeDelay = fadeRandom * FADE_IN_MAX_DELAY;
+
+                const oscHash =
+                  Math.sin(c * 12.9898 + globalRow * 78.233) * 43758.5453;
+                const oscRandom = oscHash - Math.floor(oscHash);
+                const duration = MIN_DURATION + oscRandom * DURATION_VARIANCE;
+                const delay = oscRandom * MAX_DELAY;
+
+                return (
+                  <motion.div
+                    key={`${lineIdx}-${r}-${c}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{
+                      duration: fadeDuration,
+                      delay: fadeDelay,
+                      ease: "easeOut",
+                    }}
+                    className={tileSizeClass}
+                  >
+                    <motion.div
+                      initial={{ opacity: MIN_OPACITY }}
+                      animate={{ opacity: MAX_OPACITY }}
+                      transition={{
+                        duration,
+                        delay,
+                        ease: "easeInOut",
+                        repeat: Infinity,
+                        repeatType: "reverse",
+                      }}
+                      className="h-full w-full bg-amber-400/20"
+                      style={{
+                        boxShadow: `inset 0 0 0 1px rgba(${TILE_COLOR_RGB}, 0.85), 0 0 8px rgba(${TILE_COLOR_RGB}, 0.25)`,
+                      }}
+                    />
+                  </motion.div>
+                );
+              })
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
