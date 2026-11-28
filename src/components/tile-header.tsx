@@ -4,8 +4,6 @@ import { motion } from "motion/react";
 import { mapTextToTileLines } from "@/lib/tile-text";
 
 // Adjustable animation & styling constants
-const MIN_OPACITY = 0.6; // Lowest opacity during tile oscillation (0 to 1)
-const MAX_OPACITY = 1.0; // Peak opacity during tile oscillation (0 to 1)
 const MIN_DURATION = 1.0; // Fastest oscillation cycle in seconds
 const DURATION_VARIANCE = 1.5; // Extra random duration added per tile in seconds
 const MAX_DELAY = 2.0; // Max staggered oscillation offset in seconds
@@ -21,6 +19,9 @@ const EXIT_DURATION_VARIANCE = 0.35; // Extra random fade-out duration per tile
 export const TILE_EXIT_SECONDS =
   EXIT_MAX_DELAY + EXIT_MIN_DURATION + EXIT_DURATION_VARIANCE;
 const TILE_COLOR_RGB = "255, 191, 0"; // Amber RGB matching background.tsx
+// Tiles breathe between their base amber and a brighter, fully opaque amber.
+const TILE_BASE_COLOR = `rgba(${TILE_COLOR_RGB}, 0.55)`;
+const TILE_BRIGHT_COLOR = `rgba(${TILE_COLOR_RGB}, 1)`;
 
 const DEFAULT_TILE_SIZE = "h-1.5 w-1.5 sm:h-2 sm:w-2 md:h-2.5 md:w-2.5";
 const DEFAULT_GAP = "gap-[2px] sm:gap-[3px]";
@@ -122,8 +123,8 @@ export default function TileHeader({
                     className={tileSizeClass}
                   >
                     <motion.div
-                      initial={{ opacity: MIN_OPACITY }}
-                      animate={{ opacity: MAX_OPACITY }}
+                      initial={{ backgroundColor: TILE_BASE_COLOR }}
+                      animate={{ backgroundColor: TILE_BRIGHT_COLOR }}
                       transition={{
                         duration,
                         delay,
@@ -131,7 +132,7 @@ export default function TileHeader({
                         repeat: Infinity,
                         repeatType: "reverse",
                       }}
-                      className="h-full w-full bg-amber-400/20"
+                      className="h-full w-full"
                       style={{
                         boxShadow: GLOW_SHADOW[glow],
                       }}

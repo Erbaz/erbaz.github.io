@@ -42,6 +42,8 @@ Build a personal portfolio website while learning `motion.dev` hands-on.
 - [x] Replaced `TileHeader` with the reusable `src/components/section-heading.tsx` in **every section except Hero**: bare gold (`text-amber-300`) `Press Start 2P` text (no plaque/box) wrapped in `GlowingText intensity="strong"` for a 3-layer text-shadow glow, fading in/out with `visible`. Hero keeps its tile-art header.
 - [x] Added `Press Start 2P` to the Google Fonts link in `layout.tsx` and a crisp `.font-press-start` utility in `globals.css`. (Turbopack served stale globals.css until `.next` was wiped and the dev server restarted.)
 - [x] Section heading sizing: **30px from mobile up**, **45px at `lg` (≥1024px)**. Originally used `text-sm sm:text-[30px] md:text-[30px] lg:text-[45px]`, which left widths below 640px at 14px — `sm:` is a *min-width* breakpoint, not "small screens". Fixed by making 30px the base size.
+- [x] Built section mobile carousel now fades in/out as one unit: the `<Carousel>` is wrapped in a `motion.div` (opacity + `y`) driven by `visible`, so the prev/next buttons and slide tracker animate with the cards instead of popping in. Inner `ProjectCard`s pass `animate={false}` so the wrapper owns the motion (no double fade).
+- [x] `TileHeader` tiles now use `rgba(255, 191, 0, 0.55)` as their base fill and oscillate that `backgroundColor` to `rgba(255, 191, 0, 1)` (brighter, fully opaque amber) with the existing per-tile random loop duration/delay (`duration`/`delay` sine-hash values, `repeat: Infinity`, `repeatType: "reverse"`). Removed the old `MIN_OPACITY`/`MAX_OPACITY` opacity oscillation; the enter/exit fade on the outer wrapper is unchanged. Glow stays amber-400 (`TILE_COLOR_RGB` restored to `255, 191, 0`).
 
 ---
 
@@ -53,7 +55,7 @@ Build a personal portfolio website while learning `motion.dev` hands-on.
 | `src/app/page.tsx` | Renders `<SectionDeck />`. |
 | `src/app/globals.css` | Tailwind import and scroll lock. |
 | `src/components/background.tsx` | Full-viewport breathing tile grid; no pointer interaction. |
-| `src/components/tile-header.tsx` | Renders any text as animated amber tile-art, with staggered enter **and** exit. |
+| `src/components/tile-header.tsx` | Renders any text as animated amber tile-art (base `rgba(255,191,0,0.55)` ↔ bright opaque amber), with staggered enter **and** exit. |
 | `src/lib/tile-text.ts` | 5×5 bitmap font + text→grid mappers. |
 | `src/components/section-tray.tsx` | Full-height tray wrapper; fades in on mount, content owns its own exit. |
 | `src/components/section-deck.tsx` | Section index, fade cycle, and all input handling. |
@@ -61,7 +63,7 @@ Build a personal portfolio website while learning `motion.dev` hands-on.
 | `src/components/section-heading.tsx` | Bare gold Press Start 2P section heading with text glow (non-hero sections). Sizes: 30px base, 45px at `lg` (≥1024px). |
 | `src/components/hero.tsx` | Hero content: "Hi! I am," label (md/lg scaled) + tile header + `<HeroIntro />`. |
 | `src/components/hero-intro.tsx` | Two-paragraph tagline + social icon links; random word-by-word fade-in. |
-| `src/components/expertise.tsx` | Expertise: tile header + Geist Pixel sub-text (word-by-word) + 3-row infinite tech marquee (gold side borders). |
+| `src/components/expertise.tsx` | Expertise: `SectionHeading` + Geist Pixel sub-text (word-by-word) + 3-row infinite tech marquee (gold side borders). |
 | `src/components/built.tsx` | "What I Have Built" content: 6 recent GitHub project cards. |
 | `src/components/achievements.tsx` | "My Achievements": certifications, experience, education cards. |
 | `src/components/carousel.tsx` | Reusable swipeable carousel (prev/next + dots) for mobile card rows. |

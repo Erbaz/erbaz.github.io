@@ -65,19 +65,30 @@ function ProjectCard({
   project,
   delay = 0,
   visible = true,
+  animate = true,
 }: {
   project: (typeof PROJECTS)[number];
   delay?: number;
   visible?: boolean;
+  /** Set false when a parent wrapper owns the motion (e.g. the mobile carousel). */
+  animate?: boolean;
 }) {
   return (
     <motion.a
       href={project.url}
       target="_blank"
       rel="noreferrer"
-      initial={{ opacity: 0, y: 16 }}
-      animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-      transition={{ duration: 0.5, delay, ease: "easeOut" }}
+      initial={animate ? { opacity: 0, y: 16 } : false}
+      animate={
+        animate
+          ? visible
+            ? { opacity: 1, y: 0 }
+            : { opacity: 0, y: 16 }
+          : undefined
+      }
+      transition={
+        animate ? { duration: 0.5, delay, ease: "easeOut" } : undefined
+      }
       className="group flex h-full min-h-[170px] flex-col rounded-sm border border-amber-400/45 bg-amber-400/5 p-4 backdrop-blur-sm transition-colors hover:border-amber-400/80 hover:bg-amber-400/10"
     >
       <div className="mb-2 flex items-center justify-between gap-2">
@@ -130,17 +141,22 @@ export default function Built({ visible = true }: BuiltProps) {
       </div>
 
       {/* Mobile carousel */}
-      <div className="mt-8 w-full sm:hidden">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="mt-8 w-full sm:hidden"
+      >
         <Carousel>
           {PROJECTS.map((project) => (
             <ProjectCard
               key={project.title}
               project={project}
-              visible={visible}
+              animate={false}
             />
           ))}
         </Carousel>
-      </div>
+      </motion.div>
     </div>
   );
 }
