@@ -7,7 +7,7 @@ import GlowingText from "@/components/glowing-text";
 
 // Sub-text shown under the hero tile header.
 const TAGLINE =
-  "I am a lead software engineer, with product engineering skills. I build web applications that scale, using AI agents efficiently and effectively.\nLet's connect!";
+  "I am a senior software engineer with product engineering skills. I build scalable web applications across SaaS, AI/ML agents, and cloud infrastructure, using AI agents efficiently and effectively.\nLet's connect!";
 
 interface HeroIntroProps {
   visible?: boolean;
