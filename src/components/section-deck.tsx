@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import Achievements from "@/components/achievements";
 import Built from "@/components/built";
-import About from "@/components/about";
+
 import Expertise from "@/components/expertise";
 import Hero from "@/components/hero";
 import SectionTray, { TRAY_FADE_SECONDS } from "@/components/section-tray";
@@ -11,8 +12,8 @@ import { TILE_EXIT_SECONDS } from "@/components/tile-header";
 
 const SECTIONS = [
   { id: "hero", Component: Hero, trayClassName: "" },
-  { id: "about", Component: About, trayClassName: "flex-col gap-10" },
   { id: "expertise", Component: Expertise, trayClassName: "flex-col gap-10" },
+  { id: "achievements", Component: Achievements, trayClassName: "flex-col gap-10" },
   { id: "built", Component: Built, trayClassName: "flex-col gap-10" },
 ];
 

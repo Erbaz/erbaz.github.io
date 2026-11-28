@@ -52,7 +52,7 @@ export default function TileHeader({
           <div
             key={`line-${lineIdx}`}
             className="grid gap-[2px] sm:gap-[3px]"
-            style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+            style={{ gridTemplateColumns: `repeat(${cols}, auto)` }}
           >
             {grid.flatMap((rowCells, r) =>
               rowCells.map((isLit, c) => {
