@@ -28,14 +28,14 @@ export default function About({ visible = true }: AboutProps) {
   const bioWords = bio.split(" ");
 
   return (
-    <div className="flex w-full max-w-5xl flex-col items-center gap-8 md:flex-row md:items-start md:gap-12">
-      {/* Left column: identity */}
-      <div className="flex shrink-0 flex-col items-center md:items-start md:w-56">
+    <div className="flex w-full max-w-5xl flex-col items-center gap-8 md:flex-row md:items-start md:gap-10">
+      {/* Left column: identity (auto width, no empty space) */}
+      <div className="flex shrink-0 flex-col items-center md:items-start">
         <TileHeader text={"About\nMe"} visible={visible} />
         <GlowingText
           as="p"
           intensity="strong"
-          className="font-geist-pixel mt-5 text-base tracking-widest text-amber-200 sm:text-lg"
+          className="font-geist-pixel mt-4 text-base tracking-widest text-amber-200 sm:text-lg"
         >
           Senior Software Engineer
         </GlowingText>
@@ -52,7 +52,7 @@ export default function About({ visible = true }: AboutProps) {
       <div className="hidden h-auto w-px self-stretch bg-amber-400/15 md:block" />
 
       {/* Right column: bio + highlights */}
-      <div className="flex-1">
+      <div className="flex-1 space-y-6">
         <GlowingText
           as="p"
           intensity="soft"
@@ -75,14 +75,14 @@ export default function About({ visible = true }: AboutProps) {
           ))}
         </GlowingText>
 
-        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {HIGHLIGHTS.map((h, i) => (
             <motion.div
               key={h.label}
               initial={{ opacity: 0, y: 8 }}
               animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
               transition={{ duration: 0.4, delay: 0.4 + i * 0.08, ease: "easeOut" }}
-              className="rounded-sm border border-amber-400/25 bg-amber-400/5 p-3 backdrop-blur-sm"
+              className="rounded-sm border border-amber-400/25 bg-amber-400/5 p-4 backdrop-blur-sm transition-colors hover:border-amber-400/50"
             >
               <GlowingText
                 as="p"
@@ -94,7 +94,7 @@ export default function About({ visible = true }: AboutProps) {
               <GlowingText
                 as="p"
                 intensity="soft"
-                className="mt-1 text-xs leading-relaxed text-amber-100/70"
+                className="mt-1.5 text-xs leading-relaxed text-amber-100/70"
               >
                 {h.text}
               </GlowingText>
