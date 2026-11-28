@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import type { ComponentType } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import {
   SiReact,
   SiNextdotjs,
@@ -24,10 +23,6 @@ import { Bot, Database } from "lucide-react";
 import Carousel from "@/components/carousel";
 import GlowingText from "@/components/glowing-text";
 import TileHeader from "@/components/tile-header";
-
-// Delay (seconds) before the expertise panel reveals itself — matches the
-// TileHeader fade-in's worst-case completion time.
-const REVEAL_DELAY = 1.2;
 
 type Logo = { Icon: ComponentType<{ className?: string }>; label: string };
 
@@ -128,40 +123,23 @@ function ExpertiseCard({ group }: { group: (typeof GROUPS)[number] }) {
 }
 
 export default function Expertise({ visible = true }: ExpertiseProps) {
-  const [revealed, setRevealed] = useState(false);
-
-  useEffect(() => {
-    if (!visible) {
-      const t = window.setTimeout(() => setRevealed(false), 0);
-      return () => window.clearTimeout(t);
-    }
-    const reset = window.setTimeout(() => setRevealed(false), 0);
-    const reveal = window.setTimeout(() => setRevealed(true), REVEAL_DELAY * 1000);
-    return () => {
-      window.clearTimeout(reset);
-      window.clearTimeout(reveal);
-    };
-  }, [visible]);
-
-  const show = revealed && visible;
-
   return (
     <div className="flex w-full max-w-4xl flex-col items-center">
       <motion.div
-        animate={{ y: show ? -20 : 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        animate={{ y: visible ? -20 : 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
       >
         <TileHeader text={"My\nExpertise"} visible={visible} />
       </motion.div>
 
       <AnimatePresence>
-        {show && (
+        {visible && (
           <motion.div
             key="expertise-panel"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
             className="w-full overflow-hidden"
           >
             {/* Desktop grid */}
