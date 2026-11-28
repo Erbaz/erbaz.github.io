@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { FaGraduationCap } from "react-icons/fa";
 import { Award, Briefcase } from "lucide-react";
 import GlowingText from "@/components/glowing-text";
-import TileHeader from "@/components/tile-header";
+import SectionHeading from "@/components/section-heading";
 
 const ITEMS = [
   {
@@ -49,12 +49,7 @@ interface AchievementsProps {
 export default function Achievements({ visible = true }: AchievementsProps) {
   return (
     <div className="flex w-full max-w-5xl flex-col items-center">
-      <TileHeader
-        text={"My\nAchievements"}
-        visible={visible}
-        tileSizeClass="h-[2.5px] w-[2.5px] sm:h-0.5 sm:w-0.5 md:h-2.5 md:w-2.5"
-        glow="soft"
-      />
+      <SectionHeading text={"My\nAchievements"} visible={visible} />
 
       <div className="mt-8 grid w-full grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
         {ITEMS.map((item, i) => {

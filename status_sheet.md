@@ -34,11 +34,14 @@ Build a personal portfolio website while learning `motion.dev` hands-on.
 - [x] Verified in the browser (localhost:3001): 350ms out + 350ms in, no dead frame, no console errors, boundaries disable the correct arrow, a wheel burst advances exactly one section.
 - [x] Added the `Geist Pixel` font via Google Fonts `<link>`s in `src/app/layout.tsx`, plus a `.font-geist-pixel` utility in `globals.css` (smoothing disabled for crisp bitmap rendering).
 - [x] Added `src/components/hero-intro.tsx`: a tagline + GitHub/LinkedIn/Email icon links (react-icons + lucide) below the tile header, with a random word-by-word fade-in via `motion.span` (sine-hash delays), fading as a block on exit. Tagline scales up at `lg` (text-xl). Wired into `src/components/hero.tsx`.
-- [x] Replaced the About section with **My Achievements** (Certifications + Credly link, Experience `Apr 2021 - Present`, Education), placed after Expertise. `SECTIONS`: Hero → Expertise → What I Have Built → My Achievements.
+- [x] Replaced the About section with **My Achievements** (Certifications + Credly link, Experience `Apr 2021 - Present`, Education), placed after Expertise. `SECTIONS` order: Hero → Expertise → My Achievements → What I Have Built.
 - [x] Rebuilt `src/components/expertise.tsx` as a 3-row infinite tech-tag marquee (33 technologies) using Motion's jitter-free pattern: `useAnimationFrame` + `useMotionValue` + `wrap`. Item sets are **tripled** and measured via fractional `getBoundingClientRect` (`children[items.length].left - container.left`) so the wrap boundary stays off-screen — no snap or ghost gap.
 - [x] Gold side borders on each marquee row: 1px amber line + `drop-shadow` glow, plus a soft inward gradient fade.
 - [x] Added custom monochrome icons in `src/components/icons/`: `vertex-ai.tsx`, `mcp.tsx`, `llama-index.tsx`, `langsmith.tsx` (official glyphs, `fill="currentColor"`).
 - [x] Expertise sub-text: `font-geist-pixel`, amber-tinted, animated word-by-word exactly like the hero tagline (same `rand` sine-hash delays).
+- [x] Replaced `TileHeader` with the reusable `src/components/section-heading.tsx` in **every section except Hero**: bare gold (`text-amber-300`) `Press Start 2P` text (no plaque/box) wrapped in `GlowingText intensity="strong"` for a 3-layer text-shadow glow, fading in/out with `visible`. Hero keeps its tile-art header.
+- [x] Added `Press Start 2P` to the Google Fonts link in `layout.tsx` and a crisp `.font-press-start` utility in `globals.css`. (Turbopack served stale globals.css until `.next` was wiped and the dev server restarted.)
+- [x] Section heading sizing: **30px from mobile up**, **45px at `lg` (≥1024px)**. Originally used `text-sm sm:text-[30px] md:text-[30px] lg:text-[45px]`, which left widths below 640px at 14px — `sm:` is a *min-width* breakpoint, not "small screens". Fixed by making 30px the base size.
 
 ---
 
@@ -55,6 +58,7 @@ Build a personal portfolio website while learning `motion.dev` hands-on.
 | `src/components/section-tray.tsx` | Full-height tray wrapper; fades in on mount, content owns its own exit. |
 | `src/components/section-deck.tsx` | Section index, fade cycle, and all input handling. |
 | `src/components/section-chevron.tsx` | Glowing amber top/bottom chevrons driven by `sectionchange` events. |
+| `src/components/section-heading.tsx` | Bare gold Press Start 2P section heading with text glow (non-hero sections). Sizes: 30px base, 45px at `lg` (≥1024px). |
 | `src/components/hero.tsx` | Hero content: "Hi! I am," label (md/lg scaled) + tile header + `<HeroIntro />`. |
 | `src/components/hero-intro.tsx` | Two-paragraph tagline + social icon links; random word-by-word fade-in. |
 | `src/components/expertise.tsx` | Expertise: tile header + Geist Pixel sub-text (word-by-word) + 3-row infinite tech marquee (gold side borders). |

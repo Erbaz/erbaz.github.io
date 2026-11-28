@@ -19,7 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Press+Start+2P&display=swap"
           rel="stylesheet"
         />
       </head>

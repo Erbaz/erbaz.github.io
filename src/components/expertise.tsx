@@ -34,7 +34,7 @@ import {
 } from "react-icons/si";
 import { Activity } from "lucide-react";
 import GlowingText from "@/components/glowing-text";
-import TileHeader from "@/components/tile-header";
+import SectionHeading from "@/components/section-heading";
 import LlamaIndexIcon from "@/components/icons/llama-index";
 import LangSmithIcon from "@/components/icons/langsmith";
 import McpIcon from "@/components/icons/mcp";
@@ -177,7 +177,7 @@ function TechRow({
 export default function Expertise({ visible = true }: ExpertiseProps) {
   return (
     <div className="flex w-full max-w-5xl flex-col items-center">
-      <TileHeader text={"My\nExpertise"} visible={visible} />
+      <SectionHeading text={"My\nExpertise"} visible={visible} />
 
       <GlowingText
         as="p"

@@ -5,7 +5,7 @@ import { FaGithub } from "react-icons/fa";
 import { ExternalLink } from "lucide-react";
 import Carousel from "@/components/carousel";
 import GlowingText from "@/components/glowing-text";
-import TileHeader from "@/components/tile-header";
+import SectionHeading from "@/components/section-heading";
 
 const PROJECTS: {
   title: string;
@@ -115,12 +115,7 @@ function ProjectCard({
 export default function Built({ visible = true }: BuiltProps) {
   return (
     <div className="flex w-full max-w-5xl flex-col items-center">
-      <TileHeader
-        text={"What I\nHave Built"}
-        visible={visible}
-        tileSizeClass="h-[4.5px] w-[4.5px] sm:h-0.5 sm:w-0.5 md:h-2.5 md:w-2.5"
-        glow="soft"
-      />
+      <SectionHeading text={"What I\nHave Built"} visible={visible} />
 
       {/* Desktop grid */}
       <div className="mt-8 hidden w-full grid-cols-1 gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-3">
