@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { ComponentType } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -20,7 +20,9 @@ import {
   SiPandas,
   SiMilvus,
 } from "react-icons/si";
-import { Bot, ChevronLeft, ChevronRight, Database } from "lucide-react";
+import { Bot, Database } from "lucide-react";
+import Carousel from "@/components/carousel";
+import GlowingText from "@/components/glowing-text";
 import TileHeader from "@/components/tile-header";
 
 // Delay (seconds) before the expertise panel reveals itself — matches the
@@ -99,101 +101,27 @@ function ExpertiseCard({ group }: { group: (typeof GROUPS)[number] }) {
       <h3 className="font-geist-pixel mb-2 text-sm tracking-wide text-amber-300">
         {group.title}
       </h3>
-      <p className="flex-1 text-sm leading-relaxed text-amber-100/75">
+      <GlowingText
+        as="p"
+        intensity="soft"
+        className="flex-1 text-sm leading-relaxed text-amber-100/75"
+      >
         {group.description}
-      </p>
+      </GlowingText>
       <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-amber-400/30 pt-3">
         {group.logos.map(({ Icon, label }) => (
-          <span
+          <GlowingText
             key={label}
+            as="span"
+            variant="icon"
+            intensity="soft"
             title={label}
             aria-label={label}
             className="text-amber-300/70 transition-colors hover:text-amber-200"
           >
             <Icon className="h-5 w-5" />
-          </span>
+          </GlowingText>
         ))}
-      </div>
-    </div>
-  );
-}
-
-function MobileCarousel() {
-  const [index, setIndex] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(0);
-
-  useEffect(() => {
-    const measure = () => {
-      if (containerRef.current) setWidth(containerRef.current.offsetWidth);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
-  const go = (delta: number) => {
-    setIndex((i) => Math.max(0, Math.min(GROUPS.length - 1, i + delta)));
-  };
-
-  return (
-    <div className="relative w-full">
-      <div ref={containerRef} className="overflow-hidden">
-        <motion.div
-          className="flex cursor-grab active:cursor-grabbing"
-          drag="x"
-          dragConstraints={{ left: -(GROUPS.length - 1) * width, right: 0 }}
-          dragElastic={0.15}
-          animate={{ x: -index * width }}
-          transition={{ type: "spring", stiffness: 320, damping: 32 }}
-          onDragEnd={(_, info) => {
-            if (info.offset.x < -60) go(1);
-            else if (info.offset.x > 60) go(-1);
-          }}
-        >
-          {GROUPS.map((group) => (
-            <div key={group.title} className="w-full shrink-0 px-1">
-              <ExpertiseCard group={group} />
-            </div>
-          ))}
-        </motion.div>
-      </div>
-
-      {/* Controls */}
-      <div className="mt-4 flex items-center justify-center gap-4">
-        <button
-          type="button"
-          onClick={() => go(-1)}
-          disabled={index === 0}
-          aria-label="Previous card"
-          className="flex h-8 w-8 items-center justify-center rounded-sm border border-amber-400/50 text-amber-300/80 transition-colors hover:border-amber-400/80 hover:text-amber-200 disabled:opacity-30"
-        >
-          <ChevronLeft className="h-4 w-4" />
-        </button>
-
-        <div className="flex items-center gap-2">
-          {GROUPS.map((g, i) => (
-            <button
-              key={g.title}
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-label={`Go to ${g.title}`}
-              className={`h-1.5 rounded-full transition-all ${
-                i === index ? "w-5 bg-amber-400" : "w-1.5 bg-amber-400/30"
-              }`}
-            />
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => go(1)}
-          disabled={index === GROUPS.length - 1}
-          aria-label="Next card"
-          className="flex h-8 w-8 items-center justify-center rounded-sm border border-amber-400/50 text-amber-300/80 transition-colors hover:border-amber-400/80 hover:text-amber-200 disabled:opacity-30"
-        >
-          <ChevronRight className="h-4 w-4" />
-        </button>
       </div>
     </div>
   );
@@ -253,7 +181,11 @@ export default function Expertise({ visible = true }: ExpertiseProps) {
 
             {/* Mobile carousel */}
             <div className="pt-6 sm:hidden">
-              <MobileCarousel />
+              <Carousel>
+                {GROUPS.map((group) => (
+                  <ExpertiseCard key={group.title} group={group} />
+                ))}
+              </Carousel>
             </div>
           </motion.div>
         )}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import DeckNav from "@/components/deck-nav";
+
 import Built from "@/components/built";
 import Expertise from "@/components/expertise";
 import Hero from "@/components/hero";
@@ -114,6 +114,15 @@ export default function SectionDeck() {
     };
   }, []);
 
+  // Notify the global chevron overlay of the current section.
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("sectionchange", {
+        detail: { index, total: SECTIONS.length },
+      })
+    );
+  }, [index]);
+
   const activeSection = SECTIONS[index];
   const ActiveContent = activeSection.Component;
 
@@ -122,13 +131,6 @@ export default function SectionDeck() {
       <SectionTray className={activeSection.trayClassName}>
         <ActiveContent visible={!isExiting} />
       </SectionTray>
-
-      <DeckNav
-        index={index}
-        total={SECTIONS.length}
-        onPrevious={() => go(-1)}
-        onNext={() => go(1)}
-      />
     </>
   );
 }

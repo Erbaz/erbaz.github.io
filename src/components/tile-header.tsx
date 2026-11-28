@@ -22,7 +22,7 @@ export const TILE_EXIT_SECONDS =
   EXIT_MAX_DELAY + EXIT_MIN_DURATION + EXIT_DURATION_VARIANCE;
 const TILE_COLOR_RGB = "255, 191, 0"; // Amber RGB matching background.tsx
 // One tile scale for every header, so headings stay consistent wherever they're used.
-const TILE_SIZE_CLASS = "h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 md:h-4 md:w-4";
+const TILE_SIZE_CLASS = "h-2 w-2 sm:h-3 sm:w-3 md:h-3.5 md:w-3.5";
 
 interface TileHeaderProps {
   text: string;
@@ -117,7 +117,7 @@ export default function TileHeader({
                       }}
                       className="h-full w-full bg-amber-400/20"
                       style={{
-                        boxShadow: `inset 0 0 0 1px rgba(${TILE_COLOR_RGB}, 0.85), 0 0 8px rgba(${TILE_COLOR_RGB}, 0.25)`,
+                        boxShadow: `inset 0 0 0 1px rgba(${TILE_COLOR_RGB}, 0.9), 0 0 10px rgba(${TILE_COLOR_RGB}, 0.4), 0 0 22px rgba(${TILE_COLOR_RGB}, 0.18)`,
                       }}
                     />
                   </motion.div>

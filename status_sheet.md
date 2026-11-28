@@ -20,11 +20,12 @@ Build a personal portfolio website while learning `motion.dev` hands-on.
 - [x] Built reusable `<TileHeader text={...} />` in `src/components/tile-header.tsx` with per-tile randomized fade-in + oscillation and adjustable constants.
 - [x] Extracted `src/components/section-tray.tsx` — the shared full-height `<motion.section>` wrapper, now driven by a `visible` prop.
 - [x] Reworked `src/components/expertise.tsx` cards: replaced bulleted lists with a short paragraph per group, added a row of technology logos (react-icons + lucide) at the bottom of each card, laid out all 5 cards in one row on desktop (5 columns), added a draggable mobile carousel (motion, with prev/next + dot controls) for small screens, and increased card border contrast.
+- [x] Added reusable `src/components/glowing-text.tsx` and applied gold text-glow to hero label, hero tagline, expertise and built card descriptions; strengthened TileHeader gold border/glow.
 - [x] Added `src/components/built.tsx` (`"What I\nHave Built"`) listing 6 recent GitHub projects as cards with descriptions, language badges, and links.
 - [x] Centralised the tile scale in `TileHeader` (`TILE_SIZE_CLASS`); the `tileSizeClass` prop is gone, so every header renders at the same size.
 - [x] Built `src/components/section-deck.tsx` — a one-section-at-a-time deck: tray fades out → content swaps while invisible → next tray fades in, replaying its on-mount tile animation.
-- [x] Deck input: wheel (with gesture/momentum guard), `↑`/`↓` + `PageUp`/`PageDown`, touch swipe, and the `src/components/deck-nav.tsx` arrow buttons pinned to the bottom.
-- [x] Restyled the deck arrows in cyan — the complementary accent to the amber field — with a bordered, glowing enabled state so they read as controls rather than background.
+- [x] Deck input: wheel (with gesture/momentum guard), `↑`/`↓` + `PageUp`/`PageDown`, touch swipe, and glowing amber chevrons (top/bottom) that appear based on section index.
+- [x] Extracted the chevrons into `src/components/section-chevron.tsx`, rendered from `src/components/background.tsx`; the old `deck-nav.tsx` is removed.
 - [x] Tile-header exit now mirrors its entrance: on leave, every lit tile dissolves with its own random delay/duration, driven by the same hash that ordered the fade-in, so tiles leave in the order they arrived. The tray swap waits for that dissolve.
 - [x] Disabled page scroll (`globals.css`); the page is a fixed stage, not a document.
 - [x] Removed the cursor proximity lens from `Background` and restored the default pointer (`cursor: none` dropped from `globals.css` and `layout.tsx`).
@@ -46,7 +47,7 @@ Build a personal portfolio website while learning `motion.dev` hands-on.
 | `src/lib/tile-text.ts` | 5×5 bitmap font + text→grid mappers. |
 | `src/components/section-tray.tsx` | Full-height tray wrapper; fades in on mount, content owns its own exit. |
 | `src/components/section-deck.tsx` | Section index, fade cycle, and all input handling. |
-| `src/components/deck-nav.tsx` | Fixed bottom up/down arrow controls (cyan complementary accent). |
+| `src/components/section-chevron.tsx` | Glowing amber top/bottom chevrons driven by `sectionchange` events. |
 | `src/components/hero.tsx` | Hero content: "Hi! I am," label (md/lg scaled) + tile header + `<HeroIntro />`. |
 | `src/components/hero-intro.tsx` | Two-paragraph tagline + social icon links; random word-by-word fade-in. |
 | `src/components/expertise.tsx` | Expertise content: tile header + delayed expertise panel (5 groups). |

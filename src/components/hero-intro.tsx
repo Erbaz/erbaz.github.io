@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Mail } from "lucide-react";
+import GlowingText from "@/components/glowing-text";
 
 // Sub-text shown under the hero tile header.
 const TAGLINE =
@@ -34,8 +35,10 @@ export default function HeroIntro({ visible = true }: HeroIntroProps) {
           .slice(0, li)
           .reduce((n, l) => n + l.split(" ").filter(Boolean).length, 0);
         return (
-          <p
+          <GlowingText
             key={li}
+            as="p"
+            intensity="soft"
             className="font-geist-pixel max-w-xl text-center text-base leading-relaxed text-amber-200/80 lg:max-w-2xl lg:text-xl"
           >
             {words.map((word, wi) => {
@@ -56,7 +59,7 @@ export default function HeroIntro({ visible = true }: HeroIntroProps) {
                 </motion.span>
               );
             })}
-          </p>
+          </GlowingText>
         );
       })}
 
@@ -74,7 +77,9 @@ export default function HeroIntro({ visible = true }: HeroIntroProps) {
           aria-label="GitHub"
           className="transition-colors hover:text-amber-200"
         >
-          <FaGithub className="h-5 w-5 lg:h-6 lg:w-6" />
+          <GlowingText as="span" variant="icon" intensity="soft">
+            <FaGithub className="h-5 w-5 lg:h-6 lg:w-6" />
+          </GlowingText>
         </a>
         <a
           href="https://linkedin.com/in/erbaz"
@@ -83,14 +88,18 @@ export default function HeroIntro({ visible = true }: HeroIntroProps) {
           aria-label="LinkedIn"
           className="transition-colors hover:text-amber-200"
         >
-          <FaLinkedin className="h-5 w-5 lg:h-6 lg:w-6" />
+          <GlowingText as="span" variant="icon" intensity="soft">
+            <FaLinkedin className="h-5 w-5 lg:h-6 lg:w-6" />
+          </GlowingText>
         </a>
         <a
           href="mailto:erbazkamran@gmail.com"
           aria-label="Email"
           className="transition-colors hover:text-amber-200"
         >
-          <Mail className="h-5 w-5 lg:h-6 lg:w-6" />
+          <GlowingText as="span" variant="icon" intensity="soft">
+            <Mail className="h-5 w-5 lg:h-6 lg:w-6" />
+          </GlowingText>
         </a>
       </motion.nav>
     </motion.div>

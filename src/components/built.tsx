@@ -3,6 +3,8 @@
 import { motion } from "motion/react";
 import { FaGithub } from "react-icons/fa";
 import { ExternalLink } from "lucide-react";
+import Carousel from "@/components/carousel";
+import GlowingText from "@/components/glowing-text";
 import TileHeader from "@/components/tile-header";
 
 const PROJECTS: {
@@ -59,45 +61,81 @@ interface BuiltProps {
   visible?: boolean;
 }
 
+function ProjectCard({
+  project,
+  delay = 0,
+  visible = true,
+}: {
+  project: (typeof PROJECTS)[number];
+  delay?: number;
+  visible?: boolean;
+}) {
+  return (
+    <motion.a
+      href={project.url}
+      target="_blank"
+      rel="noreferrer"
+      initial={{ opacity: 0, y: 16 }}
+      animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+      transition={{ duration: 0.5, delay, ease: "easeOut" }}
+      className="group flex h-full min-h-[170px] flex-col rounded-sm border border-amber-400/45 bg-amber-400/5 p-4 backdrop-blur-sm transition-colors hover:border-amber-400/80 hover:bg-amber-400/10"
+    >
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h3 className="font-geist-pixel text-base tracking-wide text-amber-200 sm:text-lg">
+          {project.title}
+        </h3>
+        <GlowingText as="span" variant="icon" intensity="soft">
+          <ExternalLink className="h-4 w-4 shrink-0 text-amber-300/60 transition-colors group-hover:text-amber-200" />
+        </GlowingText>
+      </div>
+
+      <GlowingText
+        as="p"
+        intensity="soft"
+        className="flex-1 text-sm leading-relaxed text-amber-100/75"
+      >
+        {project.description}
+      </GlowingText>
+
+      <div className="mt-4 flex items-center justify-between border-t border-amber-400/30 pt-3">
+        <span className="font-geist-pixel rounded-sm border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-xs tracking-wide text-amber-200/80">
+          {project.language}
+        </span>
+        <span className="flex items-center gap-1.5 text-xs text-amber-300/60 transition-colors group-hover:text-amber-200">
+          <GlowingText as="span" variant="icon" intensity="soft">
+            <FaGithub className="h-3.5 w-3.5" />
+          </GlowingText>
+          View
+        </span>
+      </div>
+    </motion.a>
+  );
+}
+
 export default function Built({ visible = true }: BuiltProps) {
   return (
     <div className="flex w-full max-w-5xl flex-col items-center">
       <TileHeader text={"What I\nHave Built"} visible={visible} />
 
-      <div className="mt-8 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Desktop grid */}
+      <div className="mt-8 hidden w-full grid-cols-1 gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-3">
         {PROJECTS.map((project, i) => (
-          <motion.a
+          <ProjectCard
             key={project.title}
-            href={project.url}
-            target="_blank"
-            rel="noreferrer"
-            initial={{ opacity: 0, y: 16 }}
-            animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-            transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
-            className="group flex h-full min-h-[170px] flex-col rounded-sm border border-amber-400/45 bg-amber-400/5 p-4 backdrop-blur-sm transition-colors hover:border-amber-400/80 hover:bg-amber-400/10"
-          >
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <h3 className="font-geist-pixel text-sm tracking-wide text-amber-300">
-                {project.title}
-              </h3>
-              <ExternalLink className="h-4 w-4 shrink-0 text-amber-300/60 transition-colors group-hover:text-amber-200" />
-            </div>
-
-            <p className="flex-1 text-sm leading-relaxed text-amber-100/75">
-              {project.description}
-            </p>
-
-            <div className="mt-4 flex items-center justify-between border-t border-amber-400/30 pt-3">
-              <span className="rounded-sm border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-xs text-amber-200/80">
-                {project.language}
-              </span>
-              <span className="flex items-center gap-1.5 text-xs text-amber-300/60 transition-colors group-hover:text-amber-200">
-                <FaGithub className="h-3.5 w-3.5" />
-                View
-              </span>
-            </div>
-          </motion.a>
+            project={project}
+            delay={i * 0.08}
+            visible={visible}
+          />
         ))}
+      </div>
+
+      {/* Mobile carousel */}
+      <div className="mt-8 w-full sm:hidden">
+        <Carousel>
+          {PROJECTS.map((project) => (
+            <ProjectCard key={project.title} project={project} visible={visible} />
+          ))}
+        </Carousel>
       </div>
     </div>
   );

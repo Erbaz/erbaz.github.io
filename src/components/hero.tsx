@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import GlowingText from "@/components/glowing-text";
 import TileHeader from "@/components/tile-header";
 import HeroIntro from "@/components/hero-intro";
 
@@ -13,9 +14,15 @@ export default function Hero({ visible = true }: HeroProps) {
         initial={{ opacity: 0, y: -8 }}
         animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className="font-geist-pixel mb-6 text-sm tracking-widest text-amber-300/70 sm:text-base md:text-xl lg:text-2xl"
+        className="mb-6"
       >
-        Hi! I am,
+        <GlowingText
+          as="span"
+          intensity="strong"
+          className="font-geist-pixel text-sm tracking-widest text-amber-300/70 sm:text-base md:text-xl lg:text-2xl"
+        >
+          Hi! I am,
+        </GlowingText>
       </motion.p>
       <TileHeader text={"Erbaz\nKamran"} visible={visible} />
       <HeroIntro visible={visible} />
