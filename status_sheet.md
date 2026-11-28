@@ -7,6 +7,8 @@ Build a personal portfolio website while learning `motion.dev` hands-on.
 - **Guidance first**: You write the code and build understanding; I provide architectural guidance, Motion concepts, code patterns, and debugging help.
 - **Simple & iterative**: Tackle one concept and section at a time.
 - **Living document**: This file is updated every turn to reflect recent progress and next steps.
+- **No auto-commits**: Never commit or push unless the user explicitly asks. Verify changes locally first.
+- **TileHeader sizing**: Tiles now size dynamically to container width (capped at 12px) via ResizeObserver; no scroll.
 
 ---
 
@@ -32,6 +34,11 @@ Build a personal portfolio website while learning `motion.dev` hands-on.
 - [x] Verified in the browser (localhost:3001): 350ms out + 350ms in, no dead frame, no console errors, boundaries disable the correct arrow, a wheel burst advances exactly one section.
 - [x] Added the `Geist Pixel` font via Google Fonts `<link>`s in `src/app/layout.tsx`, plus a `.font-geist-pixel` utility in `globals.css` (smoothing disabled for crisp bitmap rendering).
 - [x] Added `src/components/hero-intro.tsx`: a tagline + GitHub/LinkedIn/Email icon links (react-icons + lucide) below the tile header, with a random word-by-word fade-in via `motion.span` (sine-hash delays), fading as a block on exit. Tagline scales up at `lg` (text-xl). Wired into `src/components/hero.tsx`.
+- [x] Replaced the About section with **My Achievements** (Certifications + Credly link, Experience `Apr 2021 - Present`, Education), placed after Expertise. `SECTIONS`: Hero → Expertise → What I Have Built → My Achievements.
+- [x] Rebuilt `src/components/expertise.tsx` as a 3-row infinite tech-tag marquee (33 technologies) using Motion's jitter-free pattern: `useAnimationFrame` + `useMotionValue` + `wrap`. Item sets are **tripled** and measured via fractional `getBoundingClientRect` (`children[items.length].left - container.left`) so the wrap boundary stays off-screen — no snap or ghost gap.
+- [x] Gold side borders on each marquee row: 1px amber line + `drop-shadow` glow, plus a soft inward gradient fade.
+- [x] Added custom monochrome icons in `src/components/icons/`: `vertex-ai.tsx`, `mcp.tsx`, `llama-index.tsx`, `langsmith.tsx` (official glyphs, `fill="currentColor"`).
+- [x] Expertise sub-text: `font-geist-pixel`, amber-tinted, animated word-by-word exactly like the hero tagline (same `rand` sine-hash delays).
 
 ---
 
@@ -50,8 +57,14 @@ Build a personal portfolio website while learning `motion.dev` hands-on.
 | `src/components/section-chevron.tsx` | Glowing amber top/bottom chevrons driven by `sectionchange` events. |
 | `src/components/hero.tsx` | Hero content: "Hi! I am," label (md/lg scaled) + tile header + `<HeroIntro />`. |
 | `src/components/hero-intro.tsx` | Two-paragraph tagline + social icon links; random word-by-word fade-in. |
-| `src/components/expertise.tsx` | Expertise content: tile header + delayed expertise panel (5 groups). |
+| `src/components/expertise.tsx` | Expertise: tile header + Geist Pixel sub-text (word-by-word) + 3-row infinite tech marquee (gold side borders). |
 | `src/components/built.tsx` | "What I Have Built" content: 6 recent GitHub project cards. |
+| `src/components/achievements.tsx` | "My Achievements": certifications, experience, education cards. |
+| `src/components/carousel.tsx` | Reusable swipeable carousel (prev/next + dots) for mobile card rows. |
+| `src/components/glowing-text.tsx` | Reusable gold text/icon glow wrapper (`variant`, `intensity`). |
+| `src/components/icons/*` | Custom monochrome SVG icons: Vertex AI, MCP, LlamaIndex, LangSmith. |
+| `src/lib/tile-size.ts` | Shared tile-size helpers. |
+| `.opencode/skills/coding-skill/` | Project coding skill (incl. the no-commit-without-permission rule). |
 
 ---
 
@@ -61,9 +74,9 @@ Build a personal portfolio website while learning `motion.dev` hands-on.
 ---
 
 ## 🧭 Next Up
-1. **Expertise content** — fill the expertise tray with the actual skills / service cards.
-2. **Deck progress indicator** — e.g. `01 / 02` in tile style, if the deck needs orientation cues.
-3. **Metadata + README** — still `"Create Next App"` boilerplate.
+1. **Deck progress indicator** — e.g. `01 / 04` in tile style, if the deck needs orientation cues.
+2. **Metadata + README** — still `"Create Next App"` boilerplate.
+3. **GitHub Pages** — workflow pushed; repo Settings → Pages source must be set to **GitHub Actions**.
 
 ---
 
@@ -88,6 +101,7 @@ Build a personal portfolio website while learning `motion.dev` hands-on.
 - Mirroring an entrance with an exit: reusing the same per-tile hash so the stagger order is symmetric.
 - Random word-by-word stagger: splitting a string into `motion.span`s with per-word hashed delays.
 - Delayed reveal: driving a panel's appearance off a `setTimeout`-backed state flag (deferred resets avoid the `set-state-in-effect` lint rule) + `AnimatePresence` for height/opacity transitions on small subtrees.
+- Frame-loop marquee: `useAnimationFrame` + `useMotionValue` + `wrap` instead of a looping keyframe animation — position updates bypass React's render cycle, and tripling the content set hides the wrap boundary.
 
 ---
 

@@ -115,7 +115,12 @@ function ProjectCard({
 export default function Built({ visible = true }: BuiltProps) {
   return (
     <div className="flex w-full max-w-5xl flex-col items-center">
-      <TileHeader text={"What I\nHave Built"} visible={visible} />
+      <TileHeader
+        text={"What I\nHave Built"}
+        visible={visible}
+        tileSizeClass="h-[4.5px] w-[4.5px] sm:h-0.5 sm:w-0.5 md:h-2.5 md:w-2.5"
+        glow="soft"
+      />
 
       {/* Desktop grid */}
       <div className="mt-8 hidden w-full grid-cols-1 gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-3">
@@ -133,7 +138,11 @@ export default function Built({ visible = true }: BuiltProps) {
       <div className="mt-8 w-full sm:hidden">
         <Carousel>
           {PROJECTS.map((project) => (
-            <ProjectCard key={project.title} project={project} visible={visible} />
+            <ProjectCard
+              key={project.title}
+              project={project}
+              visible={visible}
+            />
           ))}
         </Carousel>
       </div>

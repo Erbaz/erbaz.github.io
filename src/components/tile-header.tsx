@@ -21,12 +21,24 @@ const EXIT_DURATION_VARIANCE = 0.35; // Extra random fade-out duration per tile
 export const TILE_EXIT_SECONDS =
   EXIT_MAX_DELAY + EXIT_MIN_DURATION + EXIT_DURATION_VARIANCE;
 const TILE_COLOR_RGB = "255, 191, 0"; // Amber RGB matching background.tsx
-// One tile scale for every header, so headings stay consistent wherever they're used.
-const TILE_SIZE_CLASS = "h-2 w-2 sm:h-3 sm:w-3 md:h-3.5 md:w-3.5";
+
+const DEFAULT_TILE_SIZE = "h-1.5 w-1.5 sm:h-2 sm:w-2 md:h-2.5 md:w-2.5";
+const DEFAULT_GAP = "gap-[2px] sm:gap-[3px]";
+
+type GlowLevel = "none" | "soft" | "strong";
+
+const GLOW_SHADOW: Record<GlowLevel, string> = {
+  none: `inset 0 0 0 1px rgba(${TILE_COLOR_RGB}, 0.85)`,
+  soft: `inset 0 0 0 1px rgba(${TILE_COLOR_RGB}, 0.85), 0 0 6px rgba(${TILE_COLOR_RGB}, 0.25)`,
+  strong: `inset 0 0 0 1px rgba(${TILE_COLOR_RGB}, 0.9), 0 0 10px rgba(${TILE_COLOR_RGB}, 0.4), 0 0 22px rgba(${TILE_COLOR_RGB}, 0.18)`,
+};
 
 interface TileHeaderProps {
   text: string;
   className?: string;
+  tileSizeClass?: string;
+  gapClass?: string;
+  glow?: GlowLevel;
   /** Set to `false` to dissolve the tiles out with the entrance's stagger. */
   visible?: boolean;
 }
@@ -35,13 +47,16 @@ interface TileHeaderProps {
 export default function TileHeader({
   text,
   className = "",
+  tileSizeClass = DEFAULT_TILE_SIZE,
+  gapClass = DEFAULT_GAP,
+  glow = "strong",
   visible = true,
 }: TileHeaderProps) {
   const lines = mapTextToTileLines(text);
 
   return (
     <div
-      className={`flex flex-col items-center gap-4 sm:gap-6 ${className}`}
+      className={`flex max-w-full flex-col items-center gap-4 sm:gap-6 ${className}`}
       aria-label={text.replace(/\n/g, " ")}
     >
       {lines.map((grid, lineIdx) => {
@@ -51,8 +66,10 @@ export default function TileHeader({
         return (
           <div
             key={`line-${lineIdx}`}
-            className="grid gap-[2px] sm:gap-[3px]"
-            style={{ gridTemplateColumns: `repeat(${cols}, auto)` }}
+            className={`grid ${gapClass}`}
+            style={{
+              gridTemplateColumns: `repeat(${cols}, auto)`,
+            }}
           >
             {grid.flatMap((rowCells, r) =>
               rowCells.map((isLit, c) => {
@@ -62,7 +79,7 @@ export default function TileHeader({
                   return (
                     <div
                       key={`${lineIdx}-${r}-${c}`}
-                      className={TILE_SIZE_CLASS}
+                      className={tileSizeClass}
                     />
                   );
                 }
@@ -74,7 +91,6 @@ export default function TileHeader({
                   FADE_IN_MIN_DURATION + fadeRandom * FADE_IN_DURATION_VARIANCE;
                 const fadeDelay = fadeRandom * FADE_IN_MAX_DELAY;
 
-                // Same hash drives the exit, so tiles leave in the order they arrived.
                 const exitDuration =
                   EXIT_MIN_DURATION + fadeRandom * EXIT_DURATION_VARIANCE;
                 const exitDelay = fadeRandom * EXIT_MAX_DELAY;
@@ -103,7 +119,7 @@ export default function TileHeader({
                             ease: "easeIn",
                           }
                     }
-                    className={TILE_SIZE_CLASS}
+                    className={tileSizeClass}
                   >
                     <motion.div
                       initial={{ opacity: MIN_OPACITY }}
@@ -117,7 +133,7 @@ export default function TileHeader({
                       }}
                       className="h-full w-full bg-amber-400/20"
                       style={{
-                        boxShadow: `inset 0 0 0 1px rgba(${TILE_COLOR_RGB}, 0.9), 0 0 10px rgba(${TILE_COLOR_RGB}, 0.4), 0 0 22px rgba(${TILE_COLOR_RGB}, 0.18)`,
+                        boxShadow: GLOW_SHADOW[glow],
                       }}
                     />
                   </motion.div>

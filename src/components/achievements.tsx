@@ -23,7 +23,7 @@ const ITEMS = [
     icon: Briefcase,
     title: "Experience",
     lines: [
-      "Software Engineer at Nisum (Apr 2021 – Apr 2025)",
+      "Software Engineer at Nisum (Apr 2021 - Present)",
       "Led teams to ship full-stack products end-to-end",
       "CI/CD, Docker, observability (Grafana, Dynatrace)",
       "Mentored junior engineers across multiple accounts",
@@ -35,8 +35,7 @@ const ITEMS = [
     title: "Education",
     lines: [
       "Bachelors of Telecommunications Engineering",
-      "NED University (CGPA: 3.28)",
-      "Graduated Aug 2023",
+      "Graduated from NED University in 2023 with a CGPA of ~3.3",
       "Thesis: Telco Roaming Fraud Prevention via Blockchain",
     ],
     link: null,
@@ -50,9 +49,14 @@ interface AchievementsProps {
 export default function Achievements({ visible = true }: AchievementsProps) {
   return (
     <div className="flex w-full max-w-5xl flex-col items-center">
-      <TileHeader text={"My\nAchievements"} visible={visible} />
+      <TileHeader
+        text={"My\nAchievements"}
+        visible={visible}
+        tileSizeClass="h-[2.5px] w-[2.5px] sm:h-0.5 sm:w-0.5 md:h-2.5 md:w-2.5"
+        glow="soft"
+      />
 
-      <div className="mt-8 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid w-full grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
         {ITEMS.map((item, i) => {
           const Icon = item.icon;
           return (
@@ -61,14 +65,14 @@ export default function Achievements({ visible = true }: AchievementsProps) {
               initial={{ opacity: 0, y: 16 }}
               animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
-              className="flex h-full min-h-[180px] flex-col rounded-sm border border-amber-400/45 bg-amber-400/5 p-4 backdrop-blur-sm transition-colors hover:border-amber-400/80 hover:bg-amber-400/10"
+              className="flex h-full min-h-[150px] flex-col rounded-sm border border-amber-400/45 bg-amber-400/5 p-3 backdrop-blur-sm transition-colors hover:border-amber-400/80 hover:bg-amber-400/10 sm:min-h-[170px] sm:p-4"
             >
               <div className="mb-3 flex items-center gap-2">
                 <Icon className="h-5 w-5 text-amber-300" />
                 <GlowingText
                   as="h3"
                   intensity="soft"
-                  className="font-geist-pixel text-sm tracking-wide text-amber-200"
+                  className="font-geist-pixel text-base tracking-wide text-amber-200 sm:text-lg"
                 >
                   {item.title}
                 </GlowingText>
@@ -80,7 +84,7 @@ export default function Achievements({ visible = true }: AchievementsProps) {
                     key={line}
                     className="flex items-start gap-2 text-xs leading-relaxed text-amber-100/75"
                   >
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-amber-400/70" />
+                    <span className="mt-2 h-1 w-1 shrink-0 bg-amber-400/70" />
                     <GlowingText as="span" intensity="soft">
                       {line}
                     </GlowingText>
