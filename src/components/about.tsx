@@ -5,10 +5,10 @@ import GlowingText from "@/components/glowing-text";
 import TileHeader from "@/components/tile-header";
 
 const HIGHLIGHTS = [
-  "Led engineering teams to ship end-to-end products with a product mindset.",
-  "Built scalable web apps across SaaS, AI/ML agents, and cloud infra.",
-  "Applied AI agents (LangChain, LlamaIndex, MCP) to automate workflows.",
-  "Google Cloud Professional ML Engineer certified.",
+  { label: "Leadership", text: "Led engineering teams to ship end-to-end products." },
+  { label: "Scale", text: "Built scalable web apps across SaaS, AI/ML, and cloud." },
+  { label: "AI Agents", text: "Applied LangChain, LlamaIndex, and MCP in production." },
+  { label: "Cloud", text: "Google Cloud Professional ML Engineer certified." },
 ];
 
 /** Deterministic 0–1 pseudo-random value from an integer seed (matches hero). */
@@ -28,23 +28,30 @@ export default function About({ visible = true }: AboutProps) {
   const bioWords = bio.split(" ");
 
   return (
-    <div className="flex w-full max-w-5xl flex-col items-center md:flex-row md:items-start md:gap-12">
-      {/* Left: tile header + role */}
-      <div className="flex shrink-0 flex-col items-center md:items-start">
+    <div className="flex w-full max-w-5xl flex-col items-center gap-8 md:flex-row md:items-start md:gap-12">
+      {/* Left column: identity */}
+      <div className="flex shrink-0 flex-col items-center md:items-start md:w-56">
         <TileHeader text={"About\nMe"} visible={visible} />
         <GlowingText
           as="p"
-          intensity="soft"
-          className="font-geist-pixel mt-4 text-xs tracking-widest text-amber-300/60"
+          intensity="strong"
+          className="font-geist-pixel mt-5 text-base tracking-widest text-amber-200 sm:text-lg"
         >
           Senior Software Engineer
+        </GlowingText>
+        <GlowingText
+          as="p"
+          intensity="soft"
+          className="font-geist-pixel mt-1 text-xs tracking-wider text-amber-300/60"
+        >
+          SaaS · AI/ML · Cloud
         </GlowingText>
       </div>
 
       {/* Divider */}
-      <div className="my-6 h-px w-full bg-amber-400/15 md:my-2 md:h-auto md:w-px md:self-stretch" />
+      <div className="hidden h-auto w-px self-stretch bg-amber-400/15 md:block" />
 
-      {/* Right: bio + highlights */}
+      {/* Right column: bio + highlights */}
       <div className="flex-1">
         <GlowingText
           as="p"
@@ -68,21 +75,32 @@ export default function About({ visible = true }: AboutProps) {
           ))}
         </GlowingText>
 
-        <ul className="mt-6 space-y-2 border-l border-amber-400/20 pl-4">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {HIGHLIGHTS.map((h, i) => (
-            <motion.li
-              key={h}
-              initial={{ opacity: 0, x: -8 }}
-              animate={visible ? { opacity: 1, x: 0 } : { opacity: 0, x: -8 }}
+            <motion.div
+              key={h.label}
+              initial={{ opacity: 0, y: 8 }}
+              animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
               transition={{ duration: 0.4, delay: 0.4 + i * 0.08, ease: "easeOut" }}
-              className="text-sm text-amber-100/75"
+              className="rounded-sm border border-amber-400/25 bg-amber-400/5 p-3 backdrop-blur-sm"
             >
-              <GlowingText as="span" intensity="soft">
-                {h}
+              <GlowingText
+                as="p"
+                intensity="soft"
+                className="font-geist-pixel text-xs tracking-widest text-amber-300"
+              >
+                {h.label}
               </GlowingText>
-            </motion.li>
+              <GlowingText
+                as="p"
+                intensity="soft"
+                className="mt-1 text-xs leading-relaxed text-amber-100/70"
+              >
+                {h.text}
+              </GlowingText>
+            </motion.div>
           ))}
-        </ul>
+        </div>
       </div>
     </div>
   );
